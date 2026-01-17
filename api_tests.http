@@ -1,0 +1,134 @@
+@host = http://localhost:9191/api/v1
+@contentType = application/json
+
+### ==============================================================================
+### CATEGORY CONTROLLER
+### ==============================================================================
+### Create a new Category
+POST {{host}}/categories/add
+Content-Type: {{contentType}}
+
+{
+  "name": "Electronics"
+}
+
+### Get All Categories
+GET {{host}}/categories/all
+
+### Get Category By ID
+GET {{host}}/categories/category/1/category
+
+### Get Category By Name
+GET {{host}}/categories/category/Electronics/category
+
+### Update Category
+PUT {{host}}/categories/category/1/update
+Content-Type: {{contentType}}
+
+{
+  "name": "Updated Electronics"
+}
+
+### Delete Category
+DELETE {{host}}/categories/category/1/delete
+
+
+### ==============================================================================
+### PRODUCT CONTROLLER
+### ==============================================================================
+### Add a new Product
+POST {{host}}/products/add
+Content-Type: {{contentType}}
+
+{
+  "name": "Smartphone",
+  "brand": "TechBrand",
+  "price": 599.99,
+  "inventory": 100,
+  "description": "Latest smartphone model",
+  "category": {
+    "name": "Electronics"
+  }
+}
+
+### Get All Products
+GET {{host}}/products/all
+
+### Get Product By Lookups (Brand and Name)
+GET {{host}}/products/by/brand-and-name?brandName=TechBrand&productName=Smartphone
+
+### Get Product By Category and Brand
+GET {{host}}/products/by/category-and-brand?category=Electronics&brand=TechBrand
+
+### Update Product
+PUT {{host}}/products/product/1/update
+Content-Type: {{contentType}}
+
+{
+  "name": "Smartphone Pro",
+  "brand": "TechBrand",
+  "price": 699.99,
+  "inventory": 50,
+  "description": "Updated description",
+  "category": {
+    "name": "Electronics"
+  }
+}
+
+### Delete Product
+DELETE {{host}}/products/product/1/delete
+
+
+### ==============================================================================
+### CART CONTROLLER
+### ==============================================================================
+### Get Cart
+GET {{host}}/carts/1/my-cart
+
+### Get Cart Total Price
+GET {{host}}/carts/1/cart/total-price
+
+### Clear Cart
+DELETE {{host}}/carts/1/clear
+
+
+### ==============================================================================
+### CART ITEM CONTROLLER
+### ==============================================================================
+### Add Item to Cart
+# Params: cartId (optional), productId, quantity
+POST {{host}}/cartItems/item/add?productId=1&quantity=2
+
+### Remove Item from Cart
+DELETE {{host}}/cartItems/cart/1/item/1/remove
+
+### Update Item Quantity
+PUT {{host}}/cartItems/cart/1/item/1/update?quantity=3
+
+
+### ==============================================================================
+### IMAGE CONTROLLER
+### ==============================================================================
+### Upload Image
+# Needs Multipart support. This syntax works in IntelliJ HTTP Client.
+POST {{host}}/images/upload?productId=1
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="files"; filename="test-image.png"
+
+< ./path/to/test-image.png
+--boundary--
+
+### Download Image
+GET {{host}}/images/image/download/1
+
+### Delete Image
+DELETE {{host}}/images/image/1/delete
+
+
+### ==============================================================================
+### TEST CONTROLLER
+### ==============================================================================
+### Health Check
+GET http://localhost:9191/test
